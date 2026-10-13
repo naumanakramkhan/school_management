@@ -9,3 +9,6 @@ access_student_fee_type_manager,access.student.fee.type.manager,model_student_fe
 access_school_class,access.school.class,model_school_class,base.group_user,1,1,1,1
 access_school_attendance_wizard,access.school.attendance.wizard,model_school_attendance_wizard,base.group_user,1,1,1,1
 access_school_attendance_wizard_line,access.school.attendance.wizard.line,model_school_attendance_wizard_line,base.group_user,1,1,1,1
+access_school_expense_type,access.school.expense.type,model_school_expense_type,base.group_user,1,1,1,1
+access_staff_salary,access.staff.salary,model_staff_salary,base.group_user,1,1,1,1
+access_school_expense,access.school.expense,model_school_expense,base.group_user,1,1,1,1

@@ -8,3 +8,4 @@ from . import grade
 from . import dashboard
 from . import student_fee_type
 from . import student_fee
+from . import finance

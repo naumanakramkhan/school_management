@@ -47,6 +47,18 @@
             <field name="code">student.fee</field>
             <field name="prefix">FEE/</field>
             <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Sequence for Staff Salary -->
+        <record id="seq_staff_salary" model="ir.sequence">
+            <field name="name">Staff Salary Sequence</field>
+            <field name="code">staff.salary</field>
+            <field name="prefix">SAL/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
         </record>
     </data>
 </odoo>
