@@ -1,0 +1,84 @@
+/* Custom Styling for Future Scholars Academy */
+
+:root {
+    --fsa-primary: #0f172a;       /* Deep Slate/Navy */
+    --fsa-secondary: #4f46e5;     /* Indigo Accent */
+    --fsa-success: #10b981;       /* Emerald Green */
+    --fsa-info: #0ea5e9;          /* Sky Blue */
+    --fsa-warning: #f59e0b;       /* Amber */
+    --fsa-danger: #ef4444;        /* Crimson Red */
+    --fsa-bg: #f8fafc;            /* Clean Off-White */
+}
+
+/* Base Form & Workspace Enhancements */
+.o_form_view {
+    background-color: var(--fsa-bg) !important;
+}
+
+.o_form_sheet {
+    border-radius: 12px !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01) !important;
+    border: 1px solid #e2e8f0 !important;
+    padding: 2rem !important;
+}
+
+/* Modern Rounded Buttons */
+.btn-primary {
+    background-color: var(--fsa-secondary) !important;
+    border-color: var(--fsa-secondary) !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2) !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+.btn-primary:hover {
+    background-color: #4338ca !important;
+    border-color: #4338ca !important;
+    transform: translateY(-1px) !important;
+}
+
+.btn-secondary {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+
+/* Status Badges */
+.badge {
+    border-radius: 6px !important;
+    padding: 0.4em 0.8em !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
+}
+
+/* Custom Card & Dashboard Enhancements */
+.fsa-card {
+    border: none !important;
+    border-radius: 14px !important;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    overflow: hidden !important;
+}
+
+.fsa-card:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Notebook & Tab Enhancements */
+.o_notebook .nav-tabs {
+    border-bottom: 2px solid #e2e8f0 !important;
+}
+
+.o_notebook .nav-link {
+    font-weight: 600 !important;
+    color: #64748b !important;
+    border: none !important;
+    padding: 0.75rem 1.25rem !important;
+    border-bottom: 2px solid transparent !important;
+}
+
+.o_notebook .nav-link.active {
+    color: var(--fsa-secondary) !important;
+    border-bottom: 2px solid var(--fsa-secondary) !important;
+    background: transparent !important;
+}

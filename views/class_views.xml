@@ -114,6 +114,10 @@
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
+                <!-- Declare visibility fields to satisfy Odoo view validation engine -->
+                <field name="is_student" invisible="1"/>
+                <field name="is_teacher" invisible="1"/>
+
                 <page string="Classes" name="school_classes" invisible="not is_student and not is_teacher">
                     <field name="student_class_ids" invisible="not is_student"
                            options="{'no_create': True}">

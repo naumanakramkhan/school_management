@@ -18,6 +18,15 @@ class ResPartner(models.Model):
         ('other', 'Other'),
     ], string='Gender')
 
+    # Parent / Guardian Details
+    student_parent_name = fields.Char(string='Parent / Guardian Name')
+    student_parent_relation = fields.Selection([
+        ('father', 'Father'),
+        ('mother', 'Mother'),
+        ('guardian', 'Guardian'),
+        ('other', 'Other'),
+    ], string='Parent Relation')
+
     # Teachers
     is_teacher = fields.Boolean(string='Is a Teacher', default=False)
     teacher_code = fields.Char(string='Teacher ID', copy=False, readonly=True, index=True)
@@ -44,6 +53,23 @@ class ResPartner(models.Model):
         ('student_code_unique', 'unique(student_code)', 'Student ID must be unique!'),
         ('teacher_code_unique', 'unique(teacher_code)', 'Teacher ID must be unique!'),
     ]
+
+    @api.depends('name', 'parent_id', 'commercial_partner_id')
+    def _compute_name(self):
+        """Completely intercept name computation for students/teachers to avoid company prefix."""
+        for partner in self:
+            if partner.is_student or partner.is_teacher:
+                partner.name = partner.name or partner.company_name or ''
+            else:
+                super(ResPartner, partner)._compute_name()
+
+    @api.depends('name', 'parent_id', 'is_student', 'is_teacher')
+    def _compute_display_name(self):
+        for partner in self:
+            if partner.is_student or partner.is_teacher:
+                partner.display_name = partner.name or ''
+            else:
+                super(ResPartner, partner)._compute_display_name()
 
     @api.depends('student_dob')
     def _compute_student_age(self):

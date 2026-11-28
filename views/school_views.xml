@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root Menu for your School App -->
+    <menuitem id="menu_school_root" name="Future Scholars Academy" sequence="10"/>
+
+    <!-- 1. STUDENT FEE VIEWS -->
+    <record id="view_student_fee_tree" model="ir.ui.view">
+        <field name="name">student.fee.tree</field>
+        <field name="model">student.fee</field>
+        <field name="arch" type="xml">
+            <tree string="Student Fee Payments">
+                <field name="name"/>
+                <field name="student_id"/>
+                <field name="fee_type_id"/>
+                <field name="amount"/>
+                <field name="state"/>
+                <field name="payment_state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_student_fee_form" model="ir.ui.view">
+        <field name="name">student.fee.form</field>
+        <field name="model">student.fee</field>
+        <field name="arch" type="xml">
+            <form string="Student Fee Payment">
+                <header>
+                    <button name="action_create_invoice" string="Create Invoice" type="object" invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_register_payment" string="Register Payment" type="object" class="btn-secondary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                        <field name="name"/>
+                        <field name="student_id"/>
+                        <field name="fee_type_id"/>
+                        <field name="amount"/>
+                        <field name="date"/>
+                        <field name="due_date"/>
+                        <field name="journal_id"/>
+                        <field name="move_id" readonly="1"/>
+                        <field name="payment_state"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_student_fee" model="ir.actions.act_window">
+        <field name="name">Fee Payments</field>
+        <field name="res_model">student.fee</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_fee_payment" name="Student Fees" parent="menu_school_root" action="action_student_fee" sequence="10"/>
+
+    <!-- 2. SCHOOL EXPENSE VIEWS -->
+    <record id="view_school_expense_tree" model="ir.ui.view">
+        <field name="name">school.expense.tree</field>
+        <field name="model">school.expense</field>
+        <field name="arch" type="xml">
+            <tree string="School Expenses">
+                <field name="name"/>
+                <field name="expense_type_id"/>
+                <field name="vendor_id"/>
+                <field name="amount"/>
+                <field name="state"/>
+                <field name="payment_state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_expense_form" model="ir.ui.view">
+        <field name="name">school.expense.form</field>
+        <field name="model">school.expense</field>
+        <field name="arch" type="xml">
+            <form string="School Expense">
+                <header>
+                    <button name="action_post_expense" string="Post Expense" type="object" invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_register_payment" string="Register Payment" type="object" class="btn-secondary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                        <field name="name"/>
+                        <field name="expense_type_id"/>
+                        <field name="vendor_id"/>
+                        <field name="amount"/>
+                        <field name="date"/>
+                        <field name="journal_id"/>
+                        <field name="move_id" readonly="1"/>
+                        <field name="payment_state"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_expense" model="ir.actions.act_window">
+        <field name="name">School Expenses</field>
+        <field name="res_model">school.expense</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_school_expense" name="Expenses" parent="menu_school_root" action="action_school_expense" sequence="20"/>
+</odoo>

@@ -43,7 +43,7 @@
         </field>
     </record>
 
-    <!-- Modern Cool Dashboard Kanban View -->
+    <!-- Modern Dashboard Kanban View -->
     <record id="view_dashboard_kanban" model="ir.ui.view">
         <field name="name">school.dashboard.kanban</field>
         <field name="model">school.dashboard</field>
@@ -62,169 +62,145 @@
                 <field name="total_fee_submitted"/>
                 <templates>
                     <t t-name="kanban-box">
-                        <div class="o_kanban_record d-block w-100" style="max-width: 100% !important;">
+                        <div class="o_kanban_record d-block w-100" style="max-width: 100% !important; background-color: #f1f5f9;">
                             <style>
-                                .o_school_dashboard .o_kanban_record { max-width: 100% !important; width: 100% !important; margin: 0 !important; background-color: #f8f9fa; }
+                                .o_school_dashboard .o_kanban_record { max-width: 100% !important; width: 100% !important; margin: 0 !important; }
                                 .o_school_dashboard .o_kanban_view { padding: 0 !important; }
-                                .fsa-card {
-                                    border: none;
-                                    border-radius: 12px;
-                                    transition: transform 0.2s ease, box-shadow 0.2s ease;
-                                    overflow: hidden;
-                                }
-                                .fsa-card:hover {
-                                    transform: translateY(-4px);
-                                    box-shadow: 0 10px 20px rgba(0,0,0,0.12) !important;
-                                }
-                                .card-icon-bg {
-                                    position: absolute;
-                                    right: -10px;
-                                    bottom: -15px;
-                                    font-size: 5rem;
-                                    opacity: 0.15;
+                                .fsa-card-box {
+                                    border-radius: 12px !important;
+                                    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+                                    border: none !important;
                                 }
                             </style>
 
                             <div class="container-fluid px-4 py-4">
-                                <!-- Header Section -->
-                                <div class="row mb-4 align-items-center">
-                                    <div class="col-12 text-center text-md-start">
-                                        <h2 style="font-weight: 800; color: #1e293b; letter-spacing: -0.5px;">
-                                            <i class="fa fa-university text-primary me-2"/> Future Scholars Academy
-                                        </h2>
-                                        <p class="text-muted mb-0">Welcome back! Here is what's happening at your institution today.</p>
+                                <!-- Banner Header -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <div class="p-4 text-white fsa-card-box" style="background-color: #1e1b4b;">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <h2 class="fw-bold mb-1" style="color: #ffffff;"><i class="fa fa-graduation-cap me-2"/> Future Scholars Academy Control Center</h2>
+                                                    <p class="mb-0 text-light opacity-75">Comprehensive institutional overview and real-time analytics</p>
+                                                </div>
+                                                <i class="fa fa-university fa-3x opacity-50"/>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
-                                <!-- Row 1: Core Metrics (Students, Teachers, Classes, Attendance) -->
+                                <!-- Core Metrics Row -->
                                 <div class="row g-4 mb-4">
-                                    <!-- Students Card -->
+                                    <!-- Total Students -->
                                     <div class="col-xl-3 col-md-6">
                                         <a name="%(action_student)d" type="action" class="text-decoration-none">
-                                            <div class="card fsa-card text-white shadow-sm position-relative" style="background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);">
-                                                <div class="card-body p-4">
-                                                    <div class="d-flex justify-content-between align-items-center">
-                                                        <div>
-                                                            <h6 class="text-uppercase fw-bold text-indigo-200 mb-1" style="font-size: 0.8rem; letter-spacing: 1px;">Total Students</h6>
-                                                            <h2 class="display-6 fw-bold mb-2"><field name="total_students"/></h2>
-                                                        </div>
-                                                        <i class="fa fa-users fa-2x opacity-75"/>
+                                            <div class="card fsa-card-box text-white p-4 h-100" style="background-color: #3b82f6 !important;">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <span class="text-uppercase fw-bold text-white-50" style="font-size: 0.75rem; letter-spacing: 1px;">Total Students</span>
+                                                        <h1 class="display-5 fw-bold my-1 text-white"><field name="total_students"/></h1>
                                                     </div>
-                                                    <div class="mt-3 pt-2 border-top border-light border-opacity-25 d-flex justify-content-between" style="font-size: 0.85rem;">
-                                                        <span><i class="fa fa-mars"/> Boys: <field name="male_students"/></span>
-                                                        <span><i class="fa fa-venus"/> Girls: <field name="female_students"/></span>
-                                                    </div>
+                                                    <i class="fa fa-users fa-3x text-white-50"/>
                                                 </div>
-                                                <i class="fa fa-users card-icon-bg"/>
+                                                <div class="mt-3 pt-2 border-top border-white-50 d-flex justify-content-between text-white" style="font-size: 0.85rem;">
+                                                    <span><i class="fa fa-mars"/> Boys: <field name="male_students"/></span>
+                                                    <span><i class="fa fa-venus"/> Girls: <field name="female_students"/></span>
+                                                </div>
                                             </div>
                                         </a>
                                     </div>
 
-                                    <!-- Teachers Card -->
+                                    <!-- Faculty Members -->
                                     <div class="col-xl-3 col-md-6">
                                         <a name="%(action_teacher)d" type="action" class="text-decoration-none">
-                                            <div class="card fsa-card text-white shadow-sm position-relative" style="background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);">
-                                                <div class="card-body p-4">
-                                                    <div class="d-flex justify-content-between align-items-center">
-                                                        <div>
-                                                            <h6 class="text-uppercase fw-bold mb-1" style="font-size: 0.8rem; letter-spacing: 1px;">Faculty Members</h6>
-                                                            <h2 class="display-6 fw-bold mb-2"><field name="total_teachers"/></h2>
-                                                        </div>
-                                                        <i class="fa fa-user-md fa-2x opacity-75"/>
+                                            <div class="card fsa-card-box text-white p-4 h-100" style="background-color: #0284c7 !important;">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <span class="text-uppercase fw-bold text-white-50" style="font-size: 0.75rem; letter-spacing: 1px;">Faculty Members</span>
+                                                        <h1 class="display-5 fw-bold my-1 text-white"><field name="total_teachers"/></h1>
                                                     </div>
-                                                    <div class="mt-3 pt-2 border-top border-light border-opacity-25" style="font-size: 0.85rem;">
-                                                        <span><i class="fa fa-check-circle"/> Active Teaching Staff</span>
-                                                    </div>
+                                                    <i class="fa fa-user-md fa-3x text-white-50"/>
                                                 </div>
-                                                <i class="fa fa-user-md card-icon-bg"/>
+                                                <div class="mt-3 pt-2 border-top border-white-50 text-white" style="font-size: 0.85rem;">
+                                                    <span><i class="fa fa-check-circle"/> Active Teaching Staff</span>
+                                                </div>
                                             </div>
                                         </a>
                                     </div>
 
-                                    <!-- Classes Card -->
+                                    <!-- Classes & Sections -->
                                     <div class="col-xl-3 col-md-6">
                                         <a name="%(action_school_class)d" type="action" class="text-decoration-none">
-                                            <div class="card fsa-card text-white shadow-sm position-relative" style="background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);">
-                                                <div class="card-body p-4">
-                                                    <div class="d-flex justify-content-between align-items-center">
-                                                        <div>
-                                                            <h6 class="text-uppercase fw-bold mb-1" style="font-size: 0.8rem; letter-spacing: 1px;">Classes &amp; Sections</h6>
-                                                            <h2 class="display-6 fw-bold mb-2"><field name="total_classes"/></h2>
-                                                        </div>
-                                                        <i class="fa fa-university fa-2x opacity-75"/>
+                                            <div class="card fsa-card-box text-white p-4 h-100" style="background-color: #6366f1 !important;">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <span class="text-uppercase fw-bold text-white-50" style="font-size: 0.75rem; letter-spacing: 1px;">Classes &amp; Sections</span>
+                                                        <h1 class="display-5 fw-bold my-1 text-white"><field name="total_classes"/></h1>
                                                     </div>
-                                                    <div class="mt-3 pt-2 border-top border-light border-opacity-25" style="font-size: 0.85rem;">
-                                                        <span><i class="fa fa-bookmark"/> Active Classes: <field name="active_classes"/></span>
-                                                    </div>
+                                                    <i class="fa fa-university fa-3x text-white-50"/>
                                                 </div>
-                                                <i class="fa fa-university card-icon-bg"/>
+                                                <div class="mt-3 pt-2 border-top border-white-50 text-white" style="font-size: 0.85rem;">
+                                                    <span><i class="fa fa-bookmark"/> Active Classes: <field name="active_classes"/></span>
+                                                </div>
                                             </div>
                                         </a>
                                     </div>
 
-                                    <!-- Attendance Card -->
+                                    <!-- Attendance Rate -->
                                     <div class="col-xl-3 col-md-6">
                                         <a name="%(action_attendance)d" type="action" class="text-decoration-none">
-                                            <div class="card fsa-card text-white shadow-sm position-relative" style="background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);">
-                                                <div class="card-body p-4">
-                                                    <div class="d-flex justify-content-between align-items-center">
-                                                        <div>
-                                                            <h6 class="text-uppercase fw-bold mb-1" style="font-size: 0.8rem; letter-spacing: 1px;">Present Today</h6>
-                                                            <h2 class="display-6 fw-bold mb-2"><field name="present_today"/></h2>
-                                                        </div>
-                                                        <i class="fa fa-calendar-check-o fa-2x opacity-75"/>
+                                            <div class="card fsa-card-box text-white p-4 h-100" style="background-color: #d97706 !important;">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <span class="text-uppercase fw-bold text-white-50" style="font-size: 0.75rem; letter-spacing: 1px;">Present Today</span>
+                                                        <h1 class="display-5 fw-bold my-1 text-white"><field name="present_today"/></h1>
                                                     </div>
-                                                    <div class="mt-3 pt-2 border-top border-light border-opacity-25 d-flex justify-content-between" style="font-size: 0.85rem;">
-                                                        <span>Absent: <field name="absent_today"/></span>
-                                                        <span>Rate: <t t-esc="Math.round(record.attendance_rate.raw_value)"/>%</span>
-                                                    </div>
+                                                    <i class="fa fa-calendar-check-o fa-3x text-white-50"/>
                                                 </div>
-                                                <i class="fa fa-calendar-check-o card-icon-bg"/>
+                                                <div class="mt-3 pt-2 border-top border-white-50 d-flex justify-content-between text-white" style="font-size: 0.85rem;">
+                                                    <span>Absent: <field name="absent_today"/></span>
+                                                    <span>Rate: <t t-esc="Math.round(record.attendance_rate.raw_value)"/>%</span>
+                                                </div>
                                             </div>
                                         </a>
                                     </div>
                                 </div>
 
-                                <!-- Row 2: Financial Metrics & Quick Links -->
+                                <!-- Financial Row & Quick Actions -->
                                 <div class="row g-4">
                                     <!-- Fee Collection Card -->
                                     <div class="col-xl-4 col-md-6">
-                                        <div class="card fsa-card text-white shadow-sm position-relative" style="background: linear-gradient(135deg, #10b981 0%, #047857 100%);">
-                                            <div class="card-body p-4">
-                                                <div class="d-flex justify-content-between align-items-center">
-                                                    <div>
-                                                        <h6 class="text-uppercase fw-bold mb-1" style="font-size: 0.8rem; letter-spacing: 1px;">Total Fee Collected</h6>
-                                                        <h2 class="display-6 fw-bold mb-2"><field name="total_fee_submitted"/></h2>
-                                                    </div>
-                                                    <i class="fa fa-money fa-2x opacity-75"/>
+                                        <div class="card fsa-card-box text-white p-4 h-100" style="background-color: #059669 !important;">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <span class="text-uppercase fw-bold text-white-50" style="font-size: 0.75rem; letter-spacing: 1px;">Total Fee Collected</span>
+                                                    <h1 class="display-5 fw-bold my-1 text-white"><field name="total_fee_submitted"/></h1>
                                                 </div>
-                                                <div class="mt-3 pt-2 border-top border-light border-opacity-25" style="font-size: 0.85rem;">
-                                                    <span><i class="fa fa-shield"/> Verified Ledger Revenue</span>
-                                                </div>
+                                                <i class="fa fa-money fa-3x text-white-50"/>
                                             </div>
-                                            <i class="fa fa-money card-icon-bg"/>
+                                            <div class="mt-3 pt-2 border-top border-white-50 text-white" style="font-size: 0.85rem;">
+                                                <span><i class="fa fa-shield"/> Verified Ledger Revenue</span>
+                                            </div>
                                         </div>
                                     </div>
 
-                                    <!-- Quick Shortcuts Card -->
+                                    <!-- Quick Finance Shortcuts -->
                                     <div class="col-xl-8 col-md-6">
-                                        <div class="card fsa-card shadow-sm bg-white h-100 border-0">
-                                            <div class="card-body p-4 d-flex flex-column justify-content-center">
-                                                <h6 class="text-uppercase fw-bold text-muted mb-3" style="font-size: 0.8rem; letter-spacing: 1px;">Quick Finance Shortcuts</h6>
-                                                <div class="d-flex flex-wrap gap-2">
-                                                    <a name="%(action_student_fee)d" type="action" class="btn btn-outline-primary btn-sm px-3 py-2 fw-bold">
-                                                        <i class="fa fa-file-text-o me-1"/> Student Fees
-                                                    </a>
-                                                    <a name="%(action_staff_salary)d" type="action" class="btn btn-outline-success btn-sm px-3 py-2 fw-bold">
-                                                        <i class="fa fa-credit-card me-1"/> Staff Salaries
-                                                    </a>
-                                                    <a name="%(action_school_expense)d" type="action" class="btn btn-outline-warning btn-sm px-3 py-2 fw-bold text-dark">
-                                                        <i class="fa fa-shopping-cart me-1"/> School Expenses
-                                                    </a>
-                                                    <a name="%(action_school_expense_type)d" type="action" class="btn btn-outline-secondary btn-sm px-3 py-2 fw-bold">
-                                                        <i class="fa fa-tags me-1"/> Expense Types
-                                                    </a>
-                                                </div>
+                                        <div class="card fsa-card-box bg-white p-4 h-100 d-flex flex-column justify-content-center">
+                                            <span class="text-uppercase fw-bold text-muted mb-3" style="font-size: 0.75rem; letter-spacing: 1px;">Quick Finance Action Buttons</span>
+                                            <div class="d-flex flex-wrap gap-2">
+                                                <a name="%(action_student_fee)d" type="action" class="btn text-white px-3 py-2 fw-bold" style="background-color: #4f46e5; border-radius: 20px;">
+                                                    <i class="fa fa-graduation-cap me-1"/> Student Fees
+                                                </a>
+                                                <a name="%(action_staff_salary)d" type="action" class="btn text-white px-3 py-2 fw-bold" style="background-color: #059669; border-radius: 20px;">
+                                                    <i class="fa fa-user me-1"/> Staff Salaries
+                                                </a>
+                                                <a name="%(action_school_expense)d" type="action" class="btn text-white px-3 py-2 fw-bold" style="background-color: #d97706; border-radius: 20px;">
+                                                    <i class="fa fa-shopping-cart me-1"/> School Expenses
+                                                </a>
+                                                <a name="%(action_school_expense_type)d" type="action" class="btn text-white px-3 py-2 fw-bold" style="background-color: #475569; border-radius: 20px;">
+                                                    <i class="fa fa-tags me-1"/> Expense Types
+                                                </a>
                                             </div>
                                         </div>
                                     </div>
@@ -237,7 +213,7 @@
         </field>
     </record>
 
-    <!-- Top Root Menu Item (Heading & App Icon) -->
+    <!-- Top Root Menu Item -->
     <menuitem id="menu_school_root"
               name="Future Scholars Academy"
               web_icon="school_management,static/description/logo.png"
@@ -248,14 +224,6 @@
         <field name="name">Dashboard</field>
         <field name="res_model">school.dashboard</field>
         <field name="view_mode">kanban,form</field>
-        <field name="help" type="html">
-            <p class="o_view_nocontent_smiling_face">
-                Future Scholars Academy Dashboard
-            </p>
-            <p>
-                View all school statistics and quick links at a glance.
-            </p>
-        </field>
     </record>
 
     <!-- Dashboard Menu Item -->
@@ -271,7 +239,7 @@
               parent="menu_school_root"
               sequence="70"/>
 
-    <!-- Student Report Action -->
+    <!-- Reports Actions -->
     <record id="action_student_report" model="ir.actions.act_window">
         <field name="name">Student Report</field>
         <field name="res_model">res.partner</field>
@@ -286,7 +254,6 @@
               action="action_student_report"
               sequence="10"/>
 
-    <!-- Attendance Report Action -->
     <record id="action_attendance_report" model="ir.actions.act_window">
         <field name="name">Attendance Report</field>
         <field name="res_model">school.attendance</field>
@@ -300,7 +267,6 @@
               action="action_attendance_report"
               sequence="20"/>
 
-    <!-- Grade Report Action -->
     <record id="action_grade_report" model="ir.actions.act_window">
         <field name="name">Grade Report</field>
         <field name="res_model">school.grade</field>

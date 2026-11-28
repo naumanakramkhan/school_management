@@ -12,3 +12,4 @@ access_school_attendance_wizard_line,access.school.attendance.wizard.line,model_
 access_school_expense_type,access.school.expense.type,model_school_expense_type,base.group_user,1,1,1,1
 access_staff_salary,access.staff.salary,model_staff_salary,base.group_user,1,1,1,1
 access_school_expense,access.school.expense,model_school_expense,base.group_user,1,1,1,1
+access_school_fee_payment,school.fee.payment,model_school_fee_payment,base.group_user,1,1,1,1
